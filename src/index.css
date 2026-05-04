@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Singapore Itinerary — Premium travel UI design system */
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 174 72% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 174 72% 42%;
+
+    --radius: 1rem;
+
+    --mrt-purple: 280 65% 45%;   /* North-East Line */
+    --mrt-yellow: 45 95% 50%;    /* Circle Line */
+    --mrt-red: 0 80% 55%;        /* North-South Line */
+    --mrt-blue: 215 85% 50%;     /* Downtown Line */
+    --mrt-green: 145 65% 42%;    /* East-West Line */
+    --mrt-brown: 25 40% 45%;     /* Thomson-East Coast Line */
+    --mrt-monorail: 195 75% 55%; /* Sentosa Express */
+    --mrt-bus: 25 90% 55%;       /* Shuttle Bus */
+
+    /* Highlights / glow */
+    --highlight: 35 95% 55%;
+    --highlight-glow: 35 100% 65%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(174 72% 42%) 0%, hsl(199 89% 48%) 50%, hsl(215 85% 55%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 99%) 100%);
+    --gradient-highlight: linear-gradient(135deg, hsl(35 95% 55%) 0%, hsl(15 90% 55%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 2px 12px -2px hsl(222 47% 11% / 0.06), 0 4px 24px -4px hsl(222 47% 11% / 0.04);
+    --shadow-card: 0 4px 20px -4px hsl(222 47% 11% / 0.08), 0 8px 40px -8px hsl(222 47% 11% / 0.04);
+    --shadow-elevated: 0 12px 32px -8px hsl(222 47% 11% / 0.12), 0 20px 60px -12px hsl(222 47% 11% / 0.08);
+    --shadow-glow: 0 0 32px hsl(var(--highlight-glow) / 0.5), 0 0 80px hsl(var(--highlight) / 0.25);
+    --shadow-mrt: 0 0 0 4px hsl(0 0% 100%), 0 4px 16px -4px hsl(222 47% 11% / 0.15);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 40% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 40% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 174 72% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 199 89% 55%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 174 72% 50%;
+
+    --mrt-purple: 280 70% 60%;
+    --mrt-yellow: 45 95% 55%;
+    --mrt-red: 0 80% 60%;
+    --mrt-blue: 215 85% 60%;
+    --mrt-green: 145 65% 50%;
+    --mrt-brown: 25 50% 55%;
+    --mrt-monorail: 195 80% 60%;
+    --mrt-bus: 25 90% 60%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(174 72% 35%) 0%, hsl(199 89% 40%) 50%, hsl(215 85% 45%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(222 40% 10%) 0%, hsl(222 40% 8%) 100%);
+
+    --shadow-soft: 0 2px 12px -2px hsl(0 0% 0% / 0.3), 0 4px 24px -4px hsl(0 0% 0% / 0.2);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.4), 0 8px 40px -8px hsl(0 0% 0% / 0.25);
+    --shadow-elevated: 0 12px 32px -8px hsl(0 0% 0% / 0.5), 0 20px 60px -12px hsl(0 0% 0% / 0.35);
+    --shadow-mrt: 0 0 0 4px hsl(222 40% 9%), 0 4px 16px -4px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html { scroll-behavior: smooth; }
+}
+
+@layer utilities {
+  .glow-highlight {
+    box-shadow: var(--shadow-glow);
+  }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .bg-gradient-highlight { background: var(--gradient-highlight); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-mrt { box-shadow: var(--shadow-mrt); }
+
+  .mrt-line-purple { background-color: hsl(var(--mrt-purple)); }
+  .mrt-line-yellow { background-color: hsl(var(--mrt-yellow)); }
+  .mrt-line-red { background-color: hsl(var(--mrt-red)); }
+  .mrt-line-blue { background-color: hsl(var(--mrt-blue)); }
+  .mrt-line-green { background-color: hsl(var(--mrt-green)); }
+  .mrt-line-brown { background-color: hsl(var(--mrt-brown)); }
+  .mrt-line-monorail { background-color: hsl(var(--mrt-monorail)); }
+  .mrt-line-bus { background-color: hsl(var(--mrt-bus)); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-down {
+  from { opacity: 0; height: 0; transform: translateY(-10px); }
+  to { opacity: 1; height: auto; transform: translateY(0); }
+}
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+.animate-slide-down { animation: slide-down 0.3s ease-out forwards; }
+.animate-bounce-subtle { animation: bounce-subtle 2s ease-in-out infinite; }
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+

@@ -68,7 +68,8 @@ export const DAYS: Day[] = [
         legs: [
           { line: "green", from: "Changi Airport MRT", to: "Tanah Merah MRT", direction: "Tanah Merah", stops: 2 },
           { line: "green", from: "Tanah Merah MRT", to: "Outram Park MRT", direction: "Tuas Link", stops: 14 },
-          { line: "walk", from: "Outram Park MRT", to: "Hotel", note: "Walk ~12-15 min or short Grab" }
+          { line: "brown", from: "Outram Park MRT", to: "Havelock MRT", direction: "Woodlands North", stops: 1 },
+          { line: "walk", from: "Havelock MRT", to: "Hotel", note: "Walk ~8-10 min or short Grab" }
         ],
         mapsUrl: "https://maps.google.com/?q=Changi+Airport+MRT",
         icon: "mrt"
@@ -123,11 +124,10 @@ export const DAYS: Day[] = [
         icon: "time",
         isTransit: true,
         legs: [
-          { line: "purple", from: "Clarke Quay MRT", to: "Dhoby Ghaut MRT", direction: "Punggol", stops: 1 },
-          { line: "yellow", from: "Dhoby Ghaut MRT", to: "Bayfront MRT", direction: "Marina Bay", stops: 3 },
-          { line: "walk", from: "Bayfront MRT", to: "Gardens / MBS" }
+          { line: "brown", from: "Havelock MRT", to: "Gardens by the Bay MRT", direction: "Marina Bay Sands / Gardens by the Bay", stops: 5 },
+          { line: "walk", from: "Gardens by the Bay MRT", to: "Gardens / MBS" }
         ],
-        mapsUrl: "https://maps.google.com/?q=Clarke+Quay+MRT",
+        mapsUrl: "https://maps.google.com/?q=Havelock+MRT",
         icon: "mrt"
       },
       {
@@ -200,8 +200,8 @@ export const DAYS: Day[] = [
         title: "🚇 ROUTE",
         isTransit: true,
         legs: [
-          { line: "purple", from: "Clarke Quay MRT", to: "Dhoby Ghaut MRT", direction: "Punggol", stops: 1 },
-          { line: "red", from: "Dhoby Ghaut MRT", to: "Khatib MRT", direction: "Jurong East", stops: 10 },
+          { line: "brown", from: "Havelock MRT", to: "Orchard MRT", direction: "Woodlands", stops: 2 },
+          { line: "red", from: "Orchard MRT", to: "Khatib MRT", direction: "Jurong East", stops: 8 },
           { line: "bus", from: "Khatib MRT", to: "Mandai Wildlife Reserve", note: "Mandai Khatib Shuttle" }
         ],
         mapsUrl: "https://maps.google.com/?q=Khatib+MRT",
@@ -230,6 +230,7 @@ export const DAYS: Day[] = [
       },
       {
         id: "d2-night-safari",
+        time: "6:45 PM",
         title: "🌙 Night Safari",
         mapsUrl: "https://maps.google.com/?q=Night+Safari",
         icon: "nature",
@@ -248,7 +249,8 @@ export const DAYS: Day[] = [
         title: "🚇 ROUTE",
         isTransit: true,
         legs: [
-          { line: "purple", from: "Clarke Quay MRT", to: "HarbourFront MRT", direction: "HarbourFront", stops: 4 },
+          { line: "brown", from: "Havelock MRT", to: "Outram Park MRT", direction: "Sungei Bedok", stops: 1 },
+          { line: "purple", from: "Outram Park MRT", to: "HarbourFront MRT", direction: "HarbourFront", stops: 1 },
           { line: "monorail", from: "HarbourFront MRT", to: "Waterfront Station", direction: "Beach Station", stops: 1 }
         ],
         mapsUrl: "https://maps.google.com/?q=HarbourFront+MRT",
@@ -263,8 +265,8 @@ export const DAYS: Day[] = [
       },
       {
         id: "d3-aquarium",
-        title: "🐠 Aquarium",
-        mapsUrl: "https://maps.google.com/?q=SEA+Aquarium",
+        title: "🐠 Singapore Oceanarium",
+        mapsUrl: "https://maps.google.com/?q=Singapore+Oceanarium",
         icon: "nature",
         images: [photo("sea-aquarium.jpg")]
       }
@@ -281,9 +283,9 @@ export const DAYS: Day[] = [
         title: "🚇 ROUTE (IMM)",
         isTransit: true,
         legs: [
-          { line: "purple", from: "Clarke Quay MRT", to: "Outram Park MRT", direction: "HarbourFront" },
+          { line: "brown", from: "Havelock MRT", to: "Outram Park MRT", direction: "Sungei Bedok", stops: 1 },
           { line: "green", from: "Outram Park MRT", to: "Jurong East MRT", direction: "Tuas Link", stops: 11 },
-          { line: "walk", from: "Jurong East MRT", to: "IMM Mall", note: "J-Walk connected walkway" }
+          { line: "walk", from: "Jurong East MRT", to: "IMM Mall", note: "Short bus/taxi or J-Walk" }
         ],
         mapsUrl: "https://maps.google.com/?q=Jurong+East+MRT",
         icon: "mrt"
@@ -321,6 +323,7 @@ export const DAYS: Day[] = [
       },
       {
         id: "d4-wings",
+        time: "7:40 PM / 8:40 PM",
         title: "🎆 Wings of Time",
         mapsUrl: "https://maps.google.com/?q=Wings+of+Time",
         icon: "show",
